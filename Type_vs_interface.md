@@ -10,16 +10,17 @@ Example:
 
 ```Typescript
 interface User {
-    name: "Asad";
+   name: "Asad";
    age: 21;
 }
+```
 
 //now User has both name and age
 
 Type aliases are more flexible. They can describe primitives, tuples, and functions, which interfaces cannot. You can create custom types using type aliases. In this type, we can declare strings, numbers, booleans, etc. When you work with nested objects, it is easier to use type aliases.
 
 Example:
-
+```Typescript
 type Address = {
     thana: string;
     zip: number;
