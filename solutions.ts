@@ -14,7 +14,29 @@ const processInput = (value: string | number | boolean) => {
 
 const formatCoordinate = (
   placeInformation: readonly [number, number, string],
-) => {
+): string => {
   const [latitude, longitude, locationName] = placeInformation;
   return `Location: ${locationName} (${latitude}, ${longitude})`;
+};
+
+const concatenateArrays  = <T> (...arrays : T [][]) : T[]=>{
+    return arrays.flat();
+}
+
+interface Course {
+  title: string;
+  students: number;
+  isPublished: boolean;
+}
+
+const getPopularCourses = (Course: Course[], minStudents: number): Course[]  =>  {
+    const PopulerCourses : Course [] = [];
+
+  Course.forEach(element => {
+    if(element.isPublished && element.students >= minStudents){
+        PopulerCourses.push(element)
+    }
+  });
+
+  return PopulerCourses;
 };
